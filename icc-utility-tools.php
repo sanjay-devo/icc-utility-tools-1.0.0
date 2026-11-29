@@ -22,7 +22,7 @@ require_once ICC_UT_DIR . 'icc-plugins-registry.php';
 
 final class ICC_Utility_Tools {
 	const DB_VERSION = '1.1.0';
-	const BUNDLED_TOOLS_VERSION = '16';
+	const BUNDLED_TOOLS_VERSION = '19';
 	const TABLE_SUFFIX = 'icc_utility_tools';
 	const CAPABILITY = 'manage_options';
 	const NONCE_ACTION = 'icc_ut_save_tool';
@@ -169,6 +169,9 @@ final class ICC_Utility_Tools {
 			if ( 'image-cropper' === $slug ) {
 				$title = 'Image Cropper';
 			}
+			if ( 'pdf-to-image' === $slug ) {
+				$title = 'PDF to Image';
+			}
 			$data = array(
 				'category' => 'image',
 				'title' => $title,
@@ -215,6 +218,13 @@ final class ICC_Utility_Tools {
 				$data['seo_title'] = 'Image Cropper Online | Crop JPG, PNG & WEBP';
 				$data['seo_description'] = 'Crop JPG, PNG and WEBP images online. Select an area, move or resize the crop box, choose an aspect ratio, and download the cropped image in its original format.';
 				$data['seo_keywords'] = 'image cropper, crop image online, crop JPG, crop PNG, crop WEBP, image crop tool';
+				$data['og_title'] = $data['seo_title'];
+				$data['og_description'] = $data['seo_description'];
+			}
+			if ( 'pdf-to-image' === $slug ) {
+				$data['seo_title'] = 'PDF to Image Converter Online | PNG, JPG & WEBP';
+				$data['seo_description'] = 'Convert PDF pages into PNG, JPG or WEBP images online. Preview page count, choose a page range and resolution, then download each converted page.';
+				$data['seo_keywords'] = 'PDF to image, PDF to PNG, PDF to JPG, PDF to WEBP, convert PDF pages to images';
 				$data['og_title'] = $data['seo_title'];
 				$data['og_description'] = $data['seo_description'];
 			}
