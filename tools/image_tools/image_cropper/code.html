@@ -1,0 +1,587 @@
+<div id="icc-image-cropper">
+  <style>
+    #icc-image-cropper {
+      max-width: 460px;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+      color: #172033;
+    }
+
+    #icc-image-cropper * {
+      box-sizing: border-box;
+    }
+
+    #icc-image-cropper .icc-card {
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+    }
+
+    #icc-image-cropper .icc-title {
+      margin: 0 0 18px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    #icc-image-cropper .icc-upload {
+      display: block;
+      padding: 25px 15px;
+      text-align: center;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #icc-image-cropper .icc-upload:hover {
+      border-color: #ff9933;
+      background: #fffaf4;
+    }
+
+    #icc-image-cropper .icc-upload strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    #icc-image-cropper .icc-upload small {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    #icc-image-cropper input[type="file"] {
+      display: none;
+    }
+
+    #icc-image-cropper .icc-image-info {
+      display: none;
+      padding-top: 10px;
+      color: #475569;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #icc-image-cropper .icc-label {
+      display: block;
+      margin: 16px 0 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    #icc-image-cropper select {
+      width: 100%;
+      height: 43px;
+      padding: 0 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      color: #172033;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #icc-image-cropper select:focus {
+      border-color: #ff9933;
+    }
+
+    #icc-image-cropper select:disabled {
+      color: #64748b;
+      background: #f8fafc;
+    }
+
+    #icc-image-cropper .icc-stage {
+      position: relative;
+      display: none;
+      max-width: 100%;
+      margin: 15px auto 0;
+      overflow: hidden;
+      background-color: #e5e7eb;
+      background-image: linear-gradient(45deg, #dbe1e8 25%, transparent 25%), linear-gradient(-45deg, #dbe1e8 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #dbe1e8 75%), linear-gradient(-45deg, transparent 75%, #dbe1e8 75%);
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      background-size: 12px 12px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #icc-image-cropper .icc-preview {
+      display: block;
+      max-width: 100%;
+      max-height: 380px;
+      width: auto;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #icc-image-cropper .icc-selection {
+      position: absolute;
+      z-index: 1;
+      border: 2px solid #ff9933;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, .48);
+      cursor: move;
+      touch-action: none;
+    }
+
+    #icc-image-cropper .icc-selection:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 3px;
+    }
+
+    #icc-image-cropper .icc-selection::before,
+    #icc-image-cropper .icc-selection::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+
+    #icc-image-cropper .icc-selection::before {
+      inset: 33.333% 0;
+      border-top: 1px solid rgba(255, 255, 255, .72);
+      border-bottom: 1px solid rgba(255, 255, 255, .72);
+    }
+
+    #icc-image-cropper .icc-selection::after {
+      inset: 0 33.333%;
+      border-right: 1px solid rgba(255, 255, 255, .72);
+      border-left: 1px solid rgba(255, 255, 255, .72);
+    }
+
+    #icc-image-cropper .icc-handle {
+      position: absolute;
+      right: -7px;
+      bottom: -7px;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      background: #f58213;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, .35);
+      cursor: nwse-resize;
+      touch-action: none;
+    }
+
+    #icc-image-cropper .icc-dimensions {
+      margin-top: 9px;
+      color: #64748b;
+      font-size: 11px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #icc-image-cropper .icc-button {
+      width: 100%;
+      height: 46px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #ff9933;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #icc-image-cropper .icc-button:hover {
+      background: #f58213;
+    }
+
+    #icc-image-cropper .icc-button:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    #icc-image-cropper .icc-status {
+      display: none;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    #icc-image-cropper .icc-status[data-state="error"] {
+      color: #dc2626;
+    }
+
+    #icc-image-cropper .icc-status[data-state="success"] {
+      color: #15803d;
+    }
+
+    @media(max-width: 480px) {
+      #icc-image-cropper .icc-card {
+        padding: 17px;
+      }
+
+      #icc-image-cropper .icc-preview {
+        max-height: 320px;
+      }
+    }
+  </style>
+
+  <div class="icc-card">
+    <h2 class="icc-title">Image Cropper</h2>
+
+    <label class="icc-upload" for="icc-cropper-file">
+      <strong id="icc-cropper-upload-title">Choose Image</strong>
+      <small id="icc-cropper-upload-subtitle">JPG, PNG or WEBP · Max 10 MB</small>
+    </label>
+    <input type="file" id="icc-cropper-file" accept="image/jpeg,image/png,image/webp">
+    <div class="icc-image-info" id="icc-cropper-image-info"></div>
+
+    <label class="icc-label" for="icc-cropper-ratio">Crop ratio</label>
+    <select id="icc-cropper-ratio" disabled>
+      <option value="free">Free</option>
+      <option value="1">Square · 1:1</option>
+      <option value="1.3333333333">Landscape · 4:3</option>
+      <option value="1.5">Photo · 3:2</option>
+      <option value="1.7777777778">Widescreen · 16:9</option>
+      <option value="0.6666666667">Portrait · 2:3</option>
+    </select>
+
+    <div class="icc-stage" id="icc-cropper-stage">
+      <img class="icc-preview" id="icc-cropper-preview" alt="Image crop preview" draggable="false">
+      <div class="icc-selection" id="icc-cropper-selection" role="group" aria-label="Crop selection. Use arrow keys to move the crop area; hold Shift to move farther." tabindex="0">
+        <span class="icc-handle" id="icc-cropper-handle" aria-label="Resize crop area"></span>
+      </div>
+    </div>
+    <div class="icc-dimensions" id="icc-cropper-dimensions"></div>
+
+    <button type="button" class="icc-button" id="icc-cropper-button" disabled>Crop &amp; Download</button>
+    <div class="icc-status" id="icc-cropper-status" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const init = () => {
+    const root = document.getElementById('icc-image-cropper');
+    if (!root || root.dataset.initialized === '1') return;
+
+    const fileInput = root.querySelector('#icc-cropper-file');
+    const preview = root.querySelector('#icc-cropper-preview');
+    const stage = root.querySelector('#icc-cropper-stage');
+    const selection = root.querySelector('#icc-cropper-selection');
+    const handle = root.querySelector('#icc-cropper-handle');
+    const ratioSelect = root.querySelector('#icc-cropper-ratio');
+    const button = root.querySelector('#icc-cropper-button');
+    const status = root.querySelector('#icc-cropper-status');
+    const dimensions = root.querySelector('#icc-cropper-dimensions');
+
+    if (!fileInput || !preview || !stage || !selection || !button || !status) return;
+    root.dataset.initialized = '1';
+
+    const maxBytes = 10 * 1024 * 1024;
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    let selectedFile = null;
+    let sourceUrl = '';
+    let displayWidth = 0;
+    let displayHeight = 0;
+    let crop = { x: 0, y: 0, width: 0, height: 0 };
+    let pointerAction = null;
+
+    const showStatus = (message, state = 'info') => {
+      status.textContent = message;
+      status.dataset.state = state;
+      status.style.display = 'block';
+    };
+
+    const formatBytes = bytes => {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    };
+
+    const extensionForType = type => ({
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp'
+    }[type] || 'png');
+
+    const baseName = name => {
+      const clean = String(name || 'image').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_').trim();
+      return clean || 'image';
+    };
+
+    const encodeCanvas = (canvas, type, quality) => new Promise(resolve => {
+      canvas.toBlob(resolve, type, quality);
+    });
+
+    const createSizeLimitedCrop = async (canvas, file) => {
+      if ('image/png' === file.type) {
+        const png = await encodeCanvas(canvas, file.type);
+        if (!png || png.type !== file.type) {
+          throw new Error('Your browser could not crop this image without changing its format.');
+        }
+        return png;
+      }
+
+      const maxQuality = 0.97;
+      let candidate = await encodeCanvas(canvas, file.type, maxQuality);
+      if (!candidate || candidate.type !== file.type) {
+        throw new Error('Your browser could not crop this image without changing its format.');
+      }
+      if (candidate.size < file.size) return candidate;
+
+      let lowQuality = 0.35;
+      let highQuality = maxQuality;
+      let bestFit = null;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const quality = (lowQuality + highQuality) / 2;
+        candidate = await encodeCanvas(canvas, file.type, quality);
+        if (!candidate || candidate.type !== file.type) {
+          throw new Error('Your browser could not crop this image without changing its format.');
+        }
+        if (candidate.size < file.size) {
+          bestFit = candidate;
+          lowQuality = quality;
+        } else {
+          highQuality = quality;
+        }
+      }
+
+      if (!bestFit) {
+        candidate = await encodeCanvas(canvas, file.type, 0.35);
+        if (candidate && candidate.type === file.type && candidate.size < file.size) bestFit = candidate;
+      }
+      if (!bestFit) {
+        throw new Error('This crop cannot fit within the original file size without lowering visual quality too much, so no larger file was downloaded.');
+      }
+      return bestFit;
+    };
+
+    const currentRatio = () => ratioSelect.value === 'free' ? 0 : Number(ratioSelect.value);
+
+    const renderCrop = () => {
+      selection.style.left = crop.x + 'px';
+      selection.style.top = crop.y + 'px';
+      selection.style.width = crop.width + 'px';
+      selection.style.height = crop.height + 'px';
+      if (selectedFile) {
+        const sourceWidth = preview.naturalWidth;
+        const sourceHeight = preview.naturalHeight;
+        const cropWidth = Math.max(1, Math.round(crop.width * sourceWidth / displayWidth));
+        const cropHeight = Math.max(1, Math.round(crop.height * sourceHeight / displayHeight));
+        dimensions.textContent = cropWidth + ' × ' + cropHeight + ' px crop · ' + formatBytes(selectedFile.size) + ' source';
+      }
+    };
+
+    const fitCrop = ratio => {
+      const inset = Math.min(12, displayWidth * .04, displayHeight * .04);
+      const availableWidth = Math.max(24, displayWidth - inset * 2);
+      const availableHeight = Math.max(24, displayHeight - inset * 2);
+      let width = availableWidth;
+      let height = availableHeight;
+      if (ratio > 0) {
+        if (width / height > ratio) width = height * ratio;
+        else height = width / ratio;
+      }
+      crop = {
+        x: (displayWidth - width) / 2,
+        y: (displayHeight - height) / 2,
+        width,
+        height
+      };
+      renderCrop();
+    };
+
+    const clearImage = () => {
+      selectedFile = null;
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      sourceUrl = '';
+      preview.removeAttribute('src');
+      stage.style.display = 'none';
+      ratioSelect.disabled = true;
+      button.disabled = true;
+      dimensions.textContent = '';
+      root.querySelector('#icc-cropper-image-info').style.display = 'none';
+      root.querySelector('#icc-cropper-upload-title').textContent = 'Choose Image';
+      root.querySelector('#icc-cropper-upload-subtitle').textContent = 'JPG, PNG or WEBP · Max 10 MB';
+    };
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!allowedTypes.includes(file.type)) {
+        clearImage();
+        showStatus('Unsupported image. Choose a valid JPG, PNG or WEBP image.', 'error');
+        return;
+      }
+      if (file.size < 1 || file.size > maxBytes) {
+        clearImage();
+        showStatus('Image size must be greater than 0 and must not exceed 10 MB.', 'error');
+        return;
+      }
+
+      selectedFile = file;
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      sourceUrl = URL.createObjectURL(file);
+      preview.onload = () => {
+        stage.style.display = 'block';
+        const previewBounds = preview.getBoundingClientRect();
+        displayWidth = Math.round(previewBounds.width);
+        displayHeight = Math.round(previewBounds.height);
+        if (!displayWidth || !displayHeight) {
+          clearImage();
+          showStatus('The image preview could not be displayed.', 'error');
+          return;
+        }
+        stage.style.width = displayWidth + 'px';
+        stage.style.height = displayHeight + 'px';
+        ratioSelect.disabled = false;
+        button.disabled = false;
+        fitCrop(currentRatio());
+        root.querySelector('#icc-cropper-upload-title').textContent = file.name;
+        root.querySelector('#icc-cropper-upload-subtitle').textContent =
+          extensionForType(file.type).toUpperCase() + ' · ' + formatBytes(file.size);
+        const info = root.querySelector('#icc-cropper-image-info');
+        info.textContent = preview.naturalWidth + ' × ' + preview.naturalHeight + ' px · ' + formatBytes(file.size);
+        info.style.display = 'block';
+        showStatus('Drag the crop area to move it. Use the orange corner to resize.', 'success');
+      };
+      preview.onerror = () => {
+        clearImage();
+        showStatus('The selected file could not be decoded as an image.', 'error');
+      };
+      preview.src = sourceUrl;
+      fileInput.value = '';
+    });
+
+    ratioSelect.addEventListener('change', () => {
+      if (selectedFile) fitCrop(currentRatio());
+    });
+
+    const clampCropPosition = () => {
+      crop.width = Math.min(crop.width, displayWidth);
+      crop.height = Math.min(crop.height, displayHeight);
+      crop.x = Math.max(0, Math.min(crop.x, displayWidth - crop.width));
+      crop.y = Math.max(0, Math.min(crop.y, displayHeight - crop.height));
+    };
+
+    selection.addEventListener('pointerdown', event => {
+      if (!selectedFile) return;
+      event.preventDefault();
+      selection.focus({ preventScroll: true });
+      pointerAction = {
+        mode: event.target === handle ? 'resize' : 'move',
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        crop: { ...crop }
+      };
+      selection.setPointerCapture(event.pointerId);
+    });
+
+    selection.addEventListener('pointermove', event => {
+      if (!pointerAction || event.pointerId !== pointerAction.pointerId) return;
+      event.preventDefault();
+      const dx = event.clientX - pointerAction.startX;
+      const dy = event.clientY - pointerAction.startY;
+
+      if (pointerAction.mode === 'move') {
+        crop.x = pointerAction.crop.x + dx;
+        crop.y = pointerAction.crop.y + dy;
+        clampCropPosition();
+      } else {
+        const ratio = currentRatio();
+        const maxWidth = displayWidth - pointerAction.crop.x;
+        const maxHeight = displayHeight - pointerAction.crop.y;
+        if (ratio > 0) {
+          let nextWidth = Math.max(24, pointerAction.crop.width + dx);
+          let nextHeight = nextWidth / ratio;
+          if (nextWidth > maxWidth || nextHeight > maxHeight) {
+            const fitScale = Math.min(maxWidth / ratio, maxHeight);
+            nextHeight = fitScale;
+            nextWidth = fitScale * ratio;
+          }
+          crop.width = nextWidth;
+          crop.height = nextHeight;
+        } else {
+          crop.width = Math.max(24, Math.min(maxWidth, pointerAction.crop.width + dx));
+          crop.height = Math.max(24, Math.min(maxHeight, pointerAction.crop.height + dy));
+        }
+      }
+      renderCrop();
+    });
+
+    selection.addEventListener('keydown', event => {
+      const step = event.shiftKey ? 10 : 1;
+      let nextX = crop.x;
+      let nextY = crop.y;
+
+      if (event.key === 'ArrowLeft') nextX -= step;
+      else if (event.key === 'ArrowRight') nextX += step;
+      else if (event.key === 'ArrowUp') nextY -= step;
+      else if (event.key === 'ArrowDown') nextY += step;
+      else return;
+
+      event.preventDefault();
+      crop.x = nextX;
+      crop.y = nextY;
+      clampCropPosition();
+      renderCrop();
+    });
+
+    const finishPointer = event => {
+      if (!pointerAction || event.pointerId !== pointerAction.pointerId) return;
+      pointerAction = null;
+    };
+    selection.addEventListener('pointerup', finishPointer);
+    selection.addEventListener('pointercancel', finishPointer);
+
+    button.addEventListener('click', async () => {
+      if (!selectedFile || !preview.naturalWidth || !preview.naturalHeight) return;
+      const sourceFile = selectedFile;
+      const scaleX = preview.naturalWidth / displayWidth;
+      const scaleY = preview.naturalHeight / displayHeight;
+      const sx = Math.max(0, Math.min(preview.naturalWidth - 1, Math.round(crop.x * scaleX)));
+      const sy = Math.max(0, Math.min(preview.naturalHeight - 1, Math.round(crop.y * scaleY)));
+      const sw = Math.max(1, Math.min(preview.naturalWidth - sx, Math.round(crop.width * scaleX)));
+      const sh = Math.max(1, Math.min(preview.naturalHeight - sy, Math.round(crop.height * scaleY)));
+      const canvas = document.createElement('canvas');
+      canvas.width = sw;
+      canvas.height = sh;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        showStatus('Your browser could not prepare the cropped image.', 'error');
+        return;
+      }
+
+      button.disabled = true;
+      showStatus('Creating the cropped image...', 'loading');
+      context.drawImage(preview, sx, sy, sw, sh, 0, 0, sw, sh);
+      try {
+        const blob = await createSizeLimitedCrop(canvas, sourceFile);
+        button.disabled = false;
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = baseName(sourceFile.name) + '-cropped.' + extensionForType(sourceFile.type);
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 5000);
+        const sizeNote = blob.size > sourceFile.size
+          ? ' · PNG kept lossless; output is larger than source'
+          : ' · ' + formatBytes(sourceFile.size) + ' → ' + formatBytes(blob.size);
+        showStatus('Cropped image downloaded in its original format' + sizeNote + ' · ' + sw + ' × ' + sh + ' px.', 'success');
+      } catch (error) {
+        showStatus(error && error.message ? error.message : 'The cropped image could not be created.', 'error');
+      } finally {
+        button.disabled = !selectedFile;
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>

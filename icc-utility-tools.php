@@ -22,7 +22,7 @@ require_once ICC_UT_DIR . 'icc-plugins-registry.php';
 
 final class ICC_Utility_Tools {
 	const DB_VERSION = '1.1.0';
-	const BUNDLED_TOOLS_VERSION = '11';
+	const BUNDLED_TOOLS_VERSION = '16';
 	const TABLE_SUFFIX = 'icc_utility_tools';
 	const CAPABILITY = 'manage_options';
 	const NONCE_ACTION = 'icc_ut_save_tool';
@@ -166,6 +166,9 @@ final class ICC_Utility_Tools {
 			if ( 'image-resizer' === $slug ) {
 				$title = 'Image Resizer';
 			}
+			if ( 'image-cropper' === $slug ) {
+				$title = 'Image Cropper';
+			}
 			$data = array(
 				'category' => 'image',
 				'title' => $title,
@@ -205,6 +208,13 @@ final class ICC_Utility_Tools {
 				$data['seo_title'] = 'Image Resizer Online | Resize JPG, PNG & WEBP';
 				$data['seo_description'] = 'Resize JPG, PNG and WEBP images online by setting exact dimensions or choosing a preset. Keep the aspect ratio, preserve transparency, and download the resized image.';
 				$data['seo_keywords'] = 'image resizer, resize image online, resize JPG, resize PNG, resize WEBP, change image dimensions';
+				$data['og_title'] = $data['seo_title'];
+				$data['og_description'] = $data['seo_description'];
+			}
+			if ( 'image-cropper' === $slug ) {
+				$data['seo_title'] = 'Image Cropper Online | Crop JPG, PNG & WEBP';
+				$data['seo_description'] = 'Crop JPG, PNG and WEBP images online. Select an area, move or resize the crop box, choose an aspect ratio, and download the cropped image in its original format.';
+				$data['seo_keywords'] = 'image cropper, crop image online, crop JPG, crop PNG, crop WEBP, image crop tool';
 				$data['og_title'] = $data['seo_title'];
 				$data['og_description'] = $data['seo_description'];
 			}
