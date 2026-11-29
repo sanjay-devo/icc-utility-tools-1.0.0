@@ -1,0 +1,396 @@
+<div id="icc-background-remover">
+  <style>
+    #icc-background-remover {
+      max-width: 460px;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+      color: #172033;
+    }
+
+    #icc-background-remover * {
+      box-sizing: border-box;
+    }
+
+    #icc-background-remover .icc-card {
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+    }
+
+    #icc-background-remover .icc-title {
+      margin: 0 0 18px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    #icc-background-remover .icc-upload {
+      display: block;
+      padding: 25px 15px;
+      text-align: center;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #icc-background-remover .icc-upload:hover {
+      border-color: #ff9933;
+      background: #fffaf4;
+    }
+
+    #icc-background-remover .icc-upload strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    #icc-background-remover .icc-upload small {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    #icc-background-remover input[type="file"] {
+      display: none;
+    }
+
+    #icc-background-remover .icc-file {
+      display: none;
+      padding-top: 10px;
+      color: #475569;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #icc-background-remover .icc-privacy {
+      margin: 11px 0 0;
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    #icc-background-remover .icc-preview {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    #icc-background-remover .icc-preview-panel {
+      min-width: 0;
+    }
+
+    #icc-background-remover .icc-preview-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    #icc-background-remover .icc-preview-frame {
+      display: flex;
+      min-height: 126px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      background-size: 14px 14px;
+    }
+
+    #icc-background-remover .icc-preview-frame img {
+      display: block;
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+    }
+
+    #icc-background-remover .icc-preview-frame img:not([src]),
+    #icc-background-remover .icc-preview-frame img[src=""] {
+      display: none;
+    }
+
+    #icc-background-remover .icc-preview-empty {
+      max-width: 150px;
+      padding: 10px;
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    #icc-background-remover .icc-button {
+      width: 100%;
+      height: 46px;
+      margin-top: 17px;
+      border: 0;
+      border-radius: 8px;
+      background: #ff9933;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #icc-background-remover .icc-button:hover {
+      background: #f58213;
+    }
+
+    #icc-background-remover .icc-button:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    #icc-background-remover .icc-download {
+      display: none;
+      width: 100%;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      border: 1px solid #15803d;
+      border-radius: 8px;
+      background: #fff;
+      color: #15803d;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #icc-background-remover .icc-download:hover {
+      background: #f0fdf4;
+    }
+
+    #icc-background-remover .icc-status {
+      display: none;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    #icc-background-remover .icc-status[data-state="error"] {
+      color: #dc2626;
+    }
+
+    #icc-background-remover .icc-status[data-state="success"] {
+      color: #15803d;
+    }
+
+    #icc-background-remover .icc-status[data-state="loading"] {
+      color: #2563eb;
+    }
+
+    @media(max-width: 480px) {
+      #icc-background-remover .icc-card {
+        padding: 17px;
+      }
+
+      #icc-background-remover .icc-preview-frame {
+        min-height: 105px;
+      }
+    }
+  </style>
+
+  <div class="icc-card">
+    <h2 class="icc-title">Background Remover</h2>
+
+    <label class="icc-upload" for="icc-bg-remover-file">
+      <strong id="icc-bg-remover-upload-title">Choose Image</strong>
+      <small id="icc-bg-remover-upload-subtitle">JPG, PNG or WEBP · Max 10 MB</small>
+    </label>
+    <input type="file" id="icc-bg-remover-file" accept="image/jpeg,image/png,image/webp">
+    <div class="icc-file" id="icc-bg-remover-file-info"></div>
+    <p class="icc-privacy">Processed securely. Not saved to your account.</p>
+
+    <div class="icc-preview" id="icc-bg-remover-preview">
+      <div class="icc-preview-panel">
+        <span class="icc-preview-label">Original</span>
+        <div class="icc-preview-frame"><img id="icc-bg-remover-original" alt="Original image preview"></div>
+      </div>
+      <div class="icc-preview-panel">
+        <span class="icc-preview-label">Background removed</span>
+        <div class="icc-preview-frame">
+          <img id="icc-bg-remover-result" alt="Transparent background result">
+          <span class="icc-preview-empty" id="icc-bg-remover-empty">Click “Remove Background” to preview your result.</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="icc-button" id="icc-bg-remover-button" disabled>Remove Background</button>
+    <a class="icc-download" id="icc-bg-remover-download" download="background-removed.png">Download transparent PNG</a>
+    <div class="icc-status" id="icc-bg-remover-status" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const init = () => {
+    const root = document.getElementById('icc-background-remover');
+    if (!root || root.dataset.initialized === '1') return;
+
+    const fileInput = root.querySelector('#icc-bg-remover-file');
+    const button = root.querySelector('#icc-bg-remover-button');
+    const status = root.querySelector('#icc-bg-remover-status');
+    const preview = root.querySelector('#icc-bg-remover-preview');
+    const originalPreview = root.querySelector('#icc-bg-remover-original');
+    const resultPreview = root.querySelector('#icc-bg-remover-result');
+    const emptyResult = root.querySelector('#icc-bg-remover-empty');
+    const download = root.querySelector('#icc-bg-remover-download');
+    if (!fileInput || !button || !status) return;
+    root.dataset.initialized = '1';
+
+    const config = window.ICCBackgroundRemover || {};
+    const endpoint = typeof config.endpoint === 'string' ? config.endpoint : '';
+    const maxBytes = Number(config.maxBytes) > 0 ? Number(config.maxBytes) : 10 * 1024 * 1024;
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    let selectedFile = null;
+    let originalUrl = '';
+    let resultUrl = '';
+    let processing = false;
+    let resultReady = false;
+
+    const showStatus = (message, state = 'info') => {
+      status.textContent = message;
+      status.dataset.state = state;
+      status.style.display = 'block';
+    };
+
+    const formatBytes = bytes => {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    };
+
+    const clearUrls = () => {
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      originalUrl = '';
+      resultUrl = '';
+      download.removeAttribute('href');
+      download.style.display = 'none';
+      preview.style.display = 'none';
+      emptyResult.style.display = 'block';
+      resultReady = false;
+      button.style.display = 'block';
+    };
+
+    const readResponse = async response => {
+      const raw = await response.text();
+      if (!raw) throw new Error('The server returned an empty response. Please try again.');
+      try {
+        return JSON.parse(raw);
+      } catch (error) {
+        throw new Error('The server returned an invalid response (HTTP ' + response.status + ').');
+      }
+    };
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      clearUrls();
+      const validType = allowedTypes.includes(file.type);
+      if (!validType || file.size < 1 || file.size > maxBytes) {
+        selectedFile = null;
+        button.disabled = true;
+        showStatus(!validType ? 'Choose a valid JPG, PNG or WEBP image.' : 'Image size must be greater than 0 and must not exceed 10 MB.', 'error');
+        fileInput.value = '';
+        return;
+      }
+
+      selectedFile = file;
+      originalUrl = URL.createObjectURL(file);
+      originalPreview.src = originalUrl;
+      root.querySelector('#icc-bg-remover-upload-title').textContent = file.name;
+      root.querySelector('#icc-bg-remover-upload-subtitle').textContent = formatBytes(file.size) + ' · Ready to process';
+      const info = root.querySelector('#icc-bg-remover-file-info');
+      info.textContent = formatBytes(file.size);
+      info.style.display = 'block';
+      preview.style.display = 'grid';
+      resultPreview.removeAttribute('src');
+      emptyResult.style.display = 'block';
+      button.disabled = false;
+      download.style.display = 'none';
+      showStatus('Image ready to process.', 'success');
+      fileInput.value = '';
+    });
+
+    button.addEventListener('click', async () => {
+      if (!selectedFile || processing) return;
+      if (!endpoint) {
+        showStatus('Background Remover configuration was not loaded. Please reload the page.', 'error');
+        return;
+      }
+
+      processing = true;
+      button.disabled = true;
+      button.textContent = 'Removing background...';
+      download.style.display = 'none';
+      const sourceFile = selectedFile;
+      const formData = new FormData();
+      formData.append('image', sourceFile, sourceFile.name);
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 90000) : null;
+
+      try {
+        showStatus('Removing the background. This may take a few seconds...', 'loading');
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin',
+          signal: controller ? controller.signal : undefined
+        });
+        const result = await readResponse(response);
+        if (!response.ok || result.success !== true || !result.data) {
+          throw new Error(result && result.message ? result.message : 'Background removal failed (HTTP ' + response.status + ').');
+        }
+
+        const binary = atob(result.data);
+        const bytes = new Uint8Array(binary.length);
+        for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+        const blob = new Blob([bytes], { type: 'image/png' });
+        if (!blob.size || blob.size > 25 * 1024 * 1024) throw new Error('The processed image is empty or too large to download.');
+
+        if (resultUrl) URL.revokeObjectURL(resultUrl);
+        resultUrl = URL.createObjectURL(blob);
+        resultPreview.src = resultUrl;
+        emptyResult.style.display = 'none';
+        download.href = resultUrl;
+        download.download = String(sourceFile.name || 'image').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_') + '-no-background.png';
+        download.style.display = 'flex';
+        resultReady = true;
+        showStatus('Background removed · downloading ' + formatBytes(blob.size) + ' transparent PNG.', 'success');
+        download.click();
+      } catch (error) {
+        showStatus(
+          error && error.name === 'AbortError'
+            ? 'Request timed out. Please try a smaller image.'
+            : (error && error.message ? error.message : 'Something went wrong. Please try again.'),
+          'error'
+        );
+      } finally {
+        if (timeoutId !== null) window.clearTimeout(timeoutId);
+        processing = false;
+        button.disabled = !selectedFile || resultReady;
+        button.style.display = resultReady ? 'none' : 'block';
+        button.textContent = 'Remove Background';
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
