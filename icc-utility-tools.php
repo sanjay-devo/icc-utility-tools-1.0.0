@@ -22,7 +22,7 @@ require_once ICC_UT_DIR . 'icc-plugins-registry.php';
 
 final class ICC_Utility_Tools {
 	const DB_VERSION = '1.1.0';
-	const BUNDLED_TOOLS_VERSION = '10';
+	const BUNDLED_TOOLS_VERSION = '11';
 	const TABLE_SUFFIX = 'icc_utility_tools';
 	const CAPABILITY = 'manage_options';
 	const NONCE_ACTION = 'icc_ut_save_tool';
@@ -163,6 +163,9 @@ final class ICC_Utility_Tools {
 			if ( 'image-to-pdf' === $slug ) {
 				$title = 'Image to PDF';
 			}
+			if ( 'image-resizer' === $slug ) {
+				$title = 'Image Resizer';
+			}
 			$data = array(
 				'category' => 'image',
 				'title' => $title,
@@ -195,6 +198,13 @@ final class ICC_Utility_Tools {
 				$data['seo_title'] = 'Image to PDF Converter Online | JPG, PNG & WEBP';
 				$data['seo_description'] = 'Convert JPG, PNG and WEBP images into a PDF online. Combine multiple images, choose page size and orientation, and download one clean PDF file.';
 				$data['seo_keywords'] = 'image to PDF, JPG to PDF, PNG to PDF, WEBP to PDF, combine images into PDF';
+				$data['og_title'] = $data['seo_title'];
+				$data['og_description'] = $data['seo_description'];
+			}
+			if ( 'image-resizer' === $slug ) {
+				$data['seo_title'] = 'Image Resizer Online | Resize JPG, PNG & WEBP';
+				$data['seo_description'] = 'Resize JPG, PNG and WEBP images online by setting exact dimensions or choosing a preset. Keep the aspect ratio, preserve transparency, and download the resized image.';
+				$data['seo_keywords'] = 'image resizer, resize image online, resize JPG, resize PNG, resize WEBP, change image dimensions';
 				$data['og_title'] = $data['seo_title'];
 				$data['og_description'] = $data['seo_description'];
 			}
